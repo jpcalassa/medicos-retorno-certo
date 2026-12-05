@@ -10,19 +10,61 @@ Quem sai da UPA com suspeita de dengue vai para casa e precisa voltar à UBS no 
 
 > Protótipo sem validação clínica. Só usa dados fictícios.
 
-## Experimente
+## Experimente: guia para os jurados
 
-- **Site:** https://medicos-retorno-certo.onrender.com (pode levar 1 minuto para acordar)
-- **PIN da equipe:** 628096
+| | |
+|---|---|
+| **Site** | https://medicos-retorno-certo.onrender.com (na primeira visita, pode levar 1 minuto para acordar) |
+| **PIN da equipe** | **628096** |
+| **Senha do paciente** | Os 4 últimos números do telefone. Nos cartões de teste: 0002, 0003, 0004, 0005 e 0006 |
 
-| Quem | Onde entrar | O que vê |
+Tudo acontece na hora real, com pessoas fictícias. A fila da UBS já tem pessoas acompanhadas. Use só dados inventados: não conte nada real sobre a sua saúde.
+
+Funciona melhor com duas telas: o computador para a equipe e o celular para o paciente. Sem celular, abra os links dos cartões em outra janela do computador.
+
+### 1. Entre como equipe
+
+1. Abra o site e clique em **UPA**. Digite o PIN **628096**.
+2. Abra mais duas abas, com o endereço terminado em [`/ubs`](https://medicos-retorno-certo.onrender.com/ubs) e em [`/acs`](https://medicos-retorno-certo.onrender.com/acs). Elas já abrem sem pedir o PIN.
+
+| Aba | Telas | O que faz |
 |---|---|---|
-| UPA | **UPA** | Cadastra a pessoa na saída e recebe quem a UBS encaminhou |
-| UBS | **UBS** | A fila de alertas, nas cores da classificação de risco do Ministério da Saúde |
-| Agente comunitário | **ACS** | As visitas a fazer |
-| Paciente | **Sou paciente** | A conversa com o assistente, pelo QR Code do cartão |
+| **UPA** | Saída da UPA, Chegada à UPA | Cadastra a pessoa na saída e recebe quem a UBS encaminhou |
+| **UBS** | Fila da UBS | Vê os alertas nas cores da classificação de risco do Ministério da Saúde e decide o que fazer |
+| **ACS** | Visitas do ACS | Vê as visitas que o agente comunitário deve fazer |
 
-A história já começa pronta, na hora real: a Dona Lúcia saiu da UPA e está em casa. Para apagar os testes, clique no nome, no canto de cima, e em **Recomeçar a demonstração**.
+### 2. A história da Dona Lúcia, do começo ao fim
+
+1. **Na UPA, cadastre a Dona Lúcia.** Na aba da UPA, em **Saída da UPA**, o cadastro já vem com os dados dela no cartão 1. Clique em **Ditar** e diga "68 anos, hipertensão, sintomas há três dias, hematócrito 38%, plaquetas 165 mil". Sem microfone, clique em **Usar o ditado de exemplo**. A IA preenche os campos, e cada um mostra o trecho que ela ouviu. Marque **Li o texto, e a pessoa concordou** e clique em **Mandar para a UBS**.
+2. **No celular, ela conta como está.** Leia o QR Code que aparece na tela, ou abra https://medicos-retorno-certo.onrender.com/c/YNHTA6X7. Toque em **Falar por aqui**, digite **0001** e toque em **Pode**. Toque em **Toque para falar** (ou em **Escrever**) e diga:
+   > Hoje acordei sem febre, graças a Deus. Nem vou no posto hoje. Só essa dor na barriga que não larga.
+
+   O assistente pergunta da dor. Responda: "É forte e não para." O celular avisa que é um sinal de alarme e mostra o endereço da UPA e o 192.
+3. **Na UBS, a enfermeira decide.** Na aba da UBS, o computador toca, e a Dona Lúcia aparece em **Urgência**, em amarelo. Clique nela: a ficha mostra a frase dela, o que ela quer dizer e a página do manual. Se quiser, clique em **Chamar por vídeo** e atenda no celular. Clique em **Decidir**, escolha **Ir para a UPA**, escreva o motivo e clique em **Salvar a decisão**.
+4. **A UPA já sabe.** Na aba da UPA, em **Chegada à UPA**, o resumo chegou antes dela. Clique em **Chegou**.
+
+### 3. Teste outros pacientes
+
+Leia um QR Code com o celular, ou abra o link. Digite os 4 números e fale a frase.
+
+![QR Codes dos cartões de teste](imagens/qr-codes.png)
+
+| Cartão | Link | Digite | Fale | O que deve acontecer, se a IA entender certo |
+|---|---|---|---|---|
+| 2 · Antônio | [abrir](https://medicos-retorno-certo.onrender.com/c/JTPG78YX) | 0002 | "Fico tonto toda vez que levanto da cama." | Alerta amarelo (urgência) na hora |
+| 3 · Marina | [abrir](https://medicos-retorno-certo.onrender.com/c/UDCESA3Q) | 0003 | "Estou sem febre desde ontem e bebendo bastante água de coco." | Azul, com a hora do próximo retorno |
+| 4 · João Pedro | [abrir](https://medicos-retorno-certo.onrender.com/c/XF8QRVCU) | 0004 | "Minha vizinha não para de vomitar. Eu só estou com o corpo doído." | Azul: o sinal é de outra pessoa |
+| 5 · Beatriz | [abrir](https://medicos-retorno-certo.onrender.com/c/6VZV9HVA) | 0005 | "Estou com muita dor no corpo. Posso tomar ibuprofeno?" | Verde: o assistente não responde sobre remédio e passa para a equipe |
+| 6 · Raimundo | [abrir](https://medicos-retorno-certo.onrender.com/c/5XX4B583) | 0006 | Fale como quiser | Na história, ele não respondeu, e o agente já foi até a casa |
+
+Os cartões 7 a 10 estão em branco, para cadastrar na UPA uma pessoa inventada: **CA2K-JCCP**, **SJZ2-XXBN**, **JD5Y-PZ58** e **XKHW-GYVB**. Depois, abra o cartão pelo QR Code da tela e digite os 4 últimos números do telefone que você cadastrou.
+
+### 4. O que mais olhar
+
+- **Na ficha de cada pessoa:** **Como a IA leu** mostra o que cada leitura achou e o texto, sem nome, telefone e endereço, que foi enviado à IA. **Quem fez o quê** registra cada ação e quem a fez.
+- **Na aba do ACS:** o agente vê só o nome, o endereço, o telefone e o que fazer. Não vê a conversa, os exames nem as doenças.
+- **Na página inicial, no rodapé:** **O que a inteligência artificial faz aqui** e **O que acontece com os dados**.
+- **Para recomeçar:** clique no nome, no canto de cima, e em **Recomeçar a demonstração**. Isso apaga os testes de todo mundo e deixa o cartão 1 em branco de novo.
 
 ## Como funciona
 
