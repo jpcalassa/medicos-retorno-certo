@@ -1,0 +1,39 @@
+# O que o sistema usa. Versões fixas, para rodar igual em todo lugar.
+anthropic==2.17.0          # IA que lê os relatos (Claude)
+fastapi==0.165.1           # servidor
+uvicorn==0.55.0
+httpx==0.29.0              # chamadas à Groq (voz)
+python-multipart==0.0.34   # recebe os áudios
+python-dotenv==1.2.4       # lê o arquivo .env
+PyYAML==6.0.4              # lê o protocolo
+segno==1.6.6               # desenha o QR Code
+pywebpush==2.0.3           # notificações no celular
+tzdata==2026.6             # horário de Brasília em qualquer computador
+
+# Opcional, para transformar voz em texto sem internet (baixa um modelo de cerca de 500 MB):
+# faster-whisper
+
+# O que as bibliotecas de cima instalam junto. Não troque sem testar: em 04/12/2026,
+# a versão 1.46.0 da opentelemetry-api, recém-lançada, fazia todas as páginas darem erro.
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+certifi==2026.11.20
+click==8.5.1
+docstring-parser==0.18.0
+h11==0.16.0
+httpcore==1.0.9
+httpcore2==2.17.2
+httpx2==2.17.2
+idna==3.21
+jiter==0.19.0
+opentelemetry-api==1.45.3
+packaging==26.4
+pydantic==2.14.4
+pydantic-core==2.50.5
+Pygments==2.21.0
+sniffio==1.3.1
+starlette==1.10.0
+truststore==0.10.5
+typing-extensions==4.16.0
+typing-inspection==0.4.5

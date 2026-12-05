@@ -1,0 +1,22 @@
+/* Cartões para imprimir em folha A4. */
+body{font-size:16px}
+.instrucoes{max-width:62rem;margin:0 auto;padding:1.6rem 1.2rem;display:grid;gap:.9rem}
+.instrucoes h1{font-size:1.8rem;color:var(--escuro)}
+.folha{width:210mm;min-height:297mm;margin:0 auto 1.5rem;background:#fff;padding:13.5mm 15mm;display:grid;grid-template-columns:90mm 90mm;grid-auto-rows:54mm;align-content:start;box-shadow:0 1px 10px #0002}
+.cartao{width:90mm;height:54mm;border:.3mm dashed #9fb3b8;padding:4.5mm;display:flex;gap:4mm;align-items:center;overflow:hidden;font-size:9.6pt;line-height:1.3}
+.cartao img.qr{width:36mm;height:36mm;flex:none}
+.cartao h2{font-size:12pt;color:var(--escuro);line-height:1;display:grid;grid-template-columns:auto 1fr;column-gap:2mm;align-items:center}
+.cartao h2 img{width:8.5mm;height:8.5mm}
+.cartao .convite{font-weight:600;font-size:10.5pt;margin:1.2mm 0 .8mm}
+.cartao .codigo{font-weight:700;font-size:12.5pt;letter-spacing:.04em}
+.cartao .fino{font-size:6.9pt;line-height:1.28;color:var(--suave);margin-top:1.3mm}
+.cartao.verso{flex-direction:column;align-items:flex-start;justify-content:center;gap:1.6mm}
+.cartao.verso q{font-size:13.5pt;line-height:1.28;font-weight:500;quotes:"“" "”"}
+.cartao.verso b{font-size:9.5pt;color:var(--verde)}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .instrucoes,.prototipo{display:none}
+  .folha{margin:0;box-shadow:none;break-after:page}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

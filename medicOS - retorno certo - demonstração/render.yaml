@@ -1,0 +1,20 @@
+# Receita para publicar no Render (https://render.com).
+# O passo a passo está em docs/CONTAS.md, passo 3.
+services:
+  - type: web
+    name: retorno-certo
+    runtime: python
+    plan: free
+    region: virginia                 # a mais perto do Brasil
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m app
+    healthCheckPath: /saude
+    envVars:
+      - key: CHAVE_SECRETA           # o Render inventa uma e guarda. Não troque depois de imprimir os cartões.
+        generateValue: true
+      - key: ANTHROPIC_API_KEY       # as chaves com "sync: false" são pedidas na tela, uma por uma
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: PIN_EQUIPE              # invente um PIN de 6 números ou mais
+        sync: false

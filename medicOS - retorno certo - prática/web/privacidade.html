@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c3b45">
+<title>Retorno Certo: o que acontece com os seus dados</title>
+<link rel="icon" href="/web/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/web/base.css">
+<link rel="stylesheet" href="/web/ia.css">
+</head>
+<body>
+<header class="topo"><a href="/"><img src="/web/icone.svg" alt="">Retorno Certo</a></header>
+<main>
+  <h1>O que acontece com os seus dados</h1>
+  <p class="lide">O Retorno Certo é um protótipo de competição, feito pela equipe MedicOS. Ele só deve ser usado com dados inventados. Não conte aqui nada real sobre a sua saúde.</p>
+
+  <section>
+    <h2>O caminho da sua voz</h2>
+    <ol class="passos">
+      <li><b>Quando a transcrição no servidor está ativa, o celular grava</b> e envia o áudio por uma conexão protegida.</li>
+      <li><b>A Groq transforma a voz em texto.</b> É uma empresa dos Estados Unidos. Ela não guarda o áudio por padrão. Só pode guardar por até 30 dias para investigar um erro ou abuso, e a equipe pode desligar até isso (<a href="https://console.groq.com/docs/your-data" rel="noreferrer">regras da Groq</a>).</li>
+      <li><b>O Retorno Certo guarda só o texto.</b> Depois de virar texto, o áudio some.</li>
+      <li><b>A IA lê o texto</b>, e não a voz. Antes, o sistema apaga o nome da pessoa, o telefone, o documento e o endereço.</li>
+    </ol>
+    <p>A transcrição também pode ocorrer no próprio servidor. Se a transcrição no servidor estiver desligada, a pessoa pode usar o reconhecimento de voz do navegador, quando disponível, ou escrever.</p>
+  </section>
+
+  <section>
+    <h2>Quem vê o quê</h2>
+    <div class="rolagem"><table>
+      <thead><tr><th>Quem</th><th>Vê</th><th>Não vê</th></tr></thead>
+      <tbody>
+        <tr><td><b>UPA</b></td><td>O cadastro que ela faz e se o primeiro relato chegou e se há um alerta de urgência ou emergência. Depois, só o resumo de quem a UBS encaminhou para lá</td><td>A conversa</td></tr>
+        <tr><td><b>Enfermagem da UBS</b></td><td>A conversa, os exames e o telefone de quem mora no bairro</td><td>Pessoas de outra UBS</td></tr>
+        <tr><td><b>Agente comunitário</b></td><td>Nome, endereço, telefone e o que fazer na visita</td><td>A conversa, os exames e as doenças</td></tr>
+      </tbody>
+    </table></div>
+    <p class="ajuda">Cada vez que alguém da UBS abre um relato, ficam registrados o nome e a hora.</p>
+  </section>
+
+  <section>
+    <h2>O cartão</h2>
+    <p>O QR Code contém o endereço da página e o código do cartão. Na primeira vez em cada celular, a página pede os 4 últimos números do telefone dado na UPA. Assim, quem achar o cartão, ou tiver uma foto dele, não lê a conversa nem fala no lugar da pessoa. Após 10 tentativas incorretas em 24 horas, novas confirmações ficam temporariamente bloqueadas.</p>
+    <p>Se você instalar o aplicativo e ativar notificações, o sistema guarda o endereço técnico de envio do seu celular. Os avisos na tela bloqueada não mostram informações de saúde. Você pode desativá-los nas configurações do celular.</p>
+  </section>
+
+  <section>
+    <h2>Empresas por onde os dados passam</h2>
+    <div class="rolagem"><table>
+      <thead><tr><th>Empresa</th><th>O que recebe e para quê</th><th>Onde fica e por quanto tempo</th></tr></thead>
+      <tbody>
+        <tr><td>Groq</td><td>O áudio, para virar texto</td><td>Não guarda por padrão. Até 30 dias, nos Estados Unidos, se investigar um erro ou abuso (<a href="https://console.groq.com/docs/your-data" rel="noreferrer">fonte</a>)</td></tr>
+        <tr><td>Anthropic</td><td>O texto, sem nome, telefone, documento e endereço, para a IA marcar os sinais de perigo da dengue</td><td>Estados Unidos. Apaga em até 30 dias, ou em até 2 anos se o texto violar as regras de uso (<a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" rel="noreferrer">fonte</a>). Não usa para treinar a IA (<a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" rel="noreferrer">fonte</a>)</td></tr>
+        <tr><td>Render</td><td>Tudo o que fica guardado, porque hospeda o sistema</td><td>Estados Unidos, até a equipe apagar. No plano gratuito, some quando o sistema reinicia</td></tr>
+        <tr><td>Google ou Apple</td><td>O endereço de internet dos aparelhos, para ligar o vídeo direto. A voz, só se a transcrição do sistema estiver desligada e o navegador fizer esse trabalho</td><td>Regras da própria empresa</td></tr>
+        <tr><td>Jitsi (8x8)</td><td>A imagem e o som do vídeo, só se a chamada direta falhar</td><td>Regras da própria empresa</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="duas">
+    <div><h2>O que fica guardado aqui</h2><ul>
+      <li>O cadastro: nome, idade, telefone, endereço, doenças, exames e retorno.</li>
+      <li>A conversa em texto e os botões tocados.</li>
+      <li>O consentimento: o texto que foi lido, quem leu e a hora.</li>
+      <li>O que cada profissional fez.</li>
+    </ul></div>
+    <div><h2>O que não fica</h2><ul>
+      <li>O áudio.</li>
+      <li>A imagem e o som da chamada de vídeo.</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>Como sair</h2>
+    <ul>
+      <li><b>Para parar as mensagens,</b> escreva PARAR. A equipe é avisada e acompanha por telefone ou visita.</li>
+      <li><b>Para apagar seus dados,</b> avise a UBS. O sistema apaga o telefone, o endereço, a idade, as doenças, os exames e a conversa. Ficam só o nome, as datas em que você aceitou e saiu e quem cuidou do caso, como prova.</li>
+      <li><b>O atendimento no SUS continua</b> igual nos dois casos.</li>
+    </ul>
+    <p class="ajuda">Base: Lei Geral de Proteção de Dados, artigos 8º, 9º, 11, 18 e 33 (<a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" rel="noreferrer">Lei 13.709/2018</a>).</p>
+  </section>
+
+  <section>
+    <h2>O que falta para um uso real</h2>
+    <p>A responsável pelos dados seria a secretaria municipal de saúde. Antes de atender alguém de verdade, seriam necessários: aprovação ética, relatório de impacto à proteção de dados, contrato com cada empresa, com regras para os dados que saem do Brasil, prazo para guardar e apagar, hospedagem aprovada pela gestão e login individual. Hoje, cada profissional entra com o próprio nome, mas o PIN é o mesmo para toda a equipe.</p>
+  </section>
+  <p class="prototipo">Protótipo da equipe MedicOS para o 1º IA Med Challenge 2026.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Segredos e dados: nunca vão para o GitHub
+.env
+dados/
+
+# Leituras já feitas no teste da IA: só evitam pagar duas vezes pela mesma fala
+avaliacao/leituras_guardadas.jsonl
+
+# Arquivos que cada computador cria
+.venv/
+__pycache__/
+.pytest_cache/

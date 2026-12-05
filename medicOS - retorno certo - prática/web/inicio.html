@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Protótipo que acompanha, todo dia, quem está em casa com suspeita de dengue.">
+<meta name="theme-color" content="#0c3b45">
+<title>Retorno Certo</title>
+<link rel="icon" href="/web/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/web/base.css">
+<link rel="stylesheet" href="/web/inicio.css">
+</head>
+<body>
+<header class="capa"><div class="dentro">
+  <div>
+    <h1>Retorno Certo</h1>
+    <p class="lema">A febre passou. O cuidado, não.</p>
+    <p class="lide">Todo dia, um assistente pergunta como está quem foi para casa com suspeita de dengue. A pessoa responde por áudio ou texto. Quando o sistema identifica um sinal de perigo, o relato aparece na fila da UBS.</p>
+  </div>
+  <img src="/web/icone.svg" alt="">
+</div></header>
+<main class="dentro">
+  <div class="portas">
+    <form id="cartao">
+      <h2>Sou paciente</h2>
+      <p>Aponte a câmera do celular para o QR Code do cartão, ou digite o código.</p>
+      <div class="linha"><input id="codigo" name="codigo" aria-label="Código do cartão" placeholder="ABCD-2345" autocomplete="off" autocapitalize="characters" required><button class="cheio">Abrir</button></div>
+    </form>
+    <section>
+      <h2>Sou da equipe de saúde</h2>
+      <p>Cada lugar tem a sua parte, só com as telas do seu trabalho.</p>
+      <div class="partes"><a class="botao" href="/upa">UPA</a><a class="botao" href="/ubs">UBS</a><a class="botao" href="/acs">ACS</a></div>
+    </section>
+  </div>
+  <p class="saiba"><a href="/ia">O que a inteligência artificial faz aqui</a> <a href="/privacidade">O que acontece com os dados</a></p>
+</main>
+<footer><div class="dentro">
+  <div class="marcas">
+    <img src="/web/marcas/fm-ufg.svg" alt="Faculdade de Medicina da UFG">
+    <img src="/web/marcas/inf-ufg.svg" alt="Instituto de Informática da UFG">
+    <img class="ufg" src="/web/marcas/ufg.svg" alt="Universidade Federal de Goiás">
+  </div>
+  <p class="prototipo">Protótipo da equipe MedicOS para o 1º IA Med Challenge 2026, Trilha 1. Sem validação clínica. Só usa dados fictícios. Em uma emergência de verdade, ligue 192.</p>
+</div></footer>
+<script type="module" src="/web/inicio.js"></script>
+</body>
+</html>

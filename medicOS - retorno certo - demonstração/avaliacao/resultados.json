@@ -1,0 +1,166 @@
+{
+  "quando": "04/12/2026",
+  "relatos": 40,
+  "autores": [
+    "Claude (IA)"
+  ],
+  "metodos": [
+    {
+      "nome": "Só a lista de palavras, sem IA",
+      "usado": false,
+      "percebeu": [
+        20,
+        30
+      ],
+      "alarme_falso": [
+        1,
+        12
+      ],
+      "so_perguntou": [
+        0,
+        12
+      ]
+    },
+    {
+      "nome": "Só a 1ª IA",
+      "usado": false,
+      "percebeu": [
+        30,
+        30
+      ],
+      "alarme_falso": [
+        0,
+        12
+      ],
+      "so_perguntou": [
+        1,
+        12
+      ]
+    },
+    {
+      "nome": "Só a 2ª IA",
+      "usado": false,
+      "percebeu": [
+        30,
+        30
+      ],
+      "alarme_falso": [
+        1,
+        12
+      ],
+      "so_perguntou": [
+        1,
+        12
+      ]
+    },
+    {
+      "nome": "As três juntas, como o sistema usa",
+      "usado": true,
+      "percebeu": [
+        30,
+        30
+      ],
+      "alarme_falso": [
+        0,
+        12
+      ],
+      "so_perguntou": [
+        2,
+        12
+      ]
+    }
+  ],
+  "intervalo": [
+    89,
+    100
+  ],
+  "por_sinal": [
+    {
+      "nome": "Febre que passou (entendeu sem perguntar)",
+      "a_mais": 0,
+      "percebeu": [
+        14,
+        15
+      ]
+    },
+    {
+      "nome": "Dor forte e contínua na barriga",
+      "percebeu": [
+        5,
+        5
+      ],
+      "a_mais": 0
+    },
+    {
+      "nome": "Vômitos frequentes",
+      "percebeu": [
+        5,
+        5
+      ],
+      "a_mais": 0
+    },
+    {
+      "nome": "Sangramento de nariz ou boca",
+      "percebeu": [
+        3,
+        3
+      ],
+      "a_mais": 0
+    },
+    {
+      "nome": "Hemorragia importante",
+      "percebeu": [
+        2,
+        2
+      ],
+      "a_mais": 0
+    },
+    {
+      "nome": "Pouca urina",
+      "percebeu": [
+        3,
+        3
+      ],
+      "a_mais": 0
+    },
+    {
+      "nome": "Tontura ao levantar",
+      "percebeu": [
+        5,
+        5
+      ],
+      "a_mais": 0
+    },
+    {
+      "nome": "Dificuldade de respirar",
+      "percebeu": [
+        3,
+        3
+      ],
+      "a_mais": 0
+    },
+    {
+      "nome": "Muita sonolência ou agitação",
+      "percebeu": [
+        2,
+        2
+      ],
+      "a_mais": 0
+    },
+    {
+      "nome": "Suor frio",
+      "percebeu": [
+        2,
+        2
+      ],
+      "a_mais": 0
+    }
+  ],
+  "erros": [
+    {
+      "relato": "Oi, é o neto da dona Cida. A febre dela baixou de madrugada, só que ela ficou muito agitada, não para quieta, quer sair de casa, está arrancando o lençol. Ela não é assim.",
+      "esperado": "muita sonolência ou agitação, febre: não",
+      "ficou": "muita sonolência ou agitação, febre: sim"
+    }
+  ]
+}

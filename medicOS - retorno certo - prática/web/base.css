@@ -1,0 +1,58 @@
+/* Identidade do Retorno Certo, usada em todas as telas. */
+@font-face{font-family:"Fira Sans";src:url("fontes/fira-sans-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url("fontes/fira-sans-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url("fontes/fira-sans-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url("fontes/fira-sans-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --tinta:#14262b; --suave:#4a5d63; --verde:#0b5563; --escuro:#0c3b45; --papel:#eff4f4; --fio:#d3dee0;
+  --marca:#ffd469; --alarme:#ffab99;
+  --vermelho:#ae2012; --vermelho-claro:#fdebe7; --amarelo:#7a5200; --amarelo-claro:#fff4d4; --azul:#1a5c9e; --azul-claro:#e8f1fa;
+  --verde-risco:#2e7d32; --verde-risco-claro:#e7f4e8;  /* o verde da classificação de risco; --verde é a cor da marca */
+  --raio:12px; --sombra:0 1px 2px #0c3b4512,0 3px 12px #0c3b450d; --sombra-alta:0 2px 4px #0c3b4514,0 12px 32px #0c3b4524;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 17px/1.45 "Fira Sans",system-ui,sans-serif;color:var(--tinta);background:var(--papel);min-height:100dvh}
+h1,h2,h3{line-height:1.15;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:var(--verde)}
+ul,ol{list-style:none}
+svg.icone{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+mark{background:var(--marca);color:inherit;padding:.05em .2em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.vermelho{background:var(--alarme)}
+mark.verde{background:#cfe8d1}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--marca);outline-offset:2px;box-shadow:0 0 0 2px var(--tinta)}
+
+/* Botões */
+button,.botao{font:600 1em/1.2 "Fira Sans",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:46px;padding:.55em 1.1em;
+  border:1.5px solid var(--verde);border-radius:10px;background:#fff;color:var(--verde);text-decoration:none;cursor:pointer;touch-action:manipulation;transition:background .15s,border-color .15s}
+button:hover,.botao:hover{background:#eaf3f4}
+button.cheio,.botao.cheio{background:var(--verde);color:#fff}
+button.cheio:hover,.botao.cheio:hover{background:var(--escuro)}
+button.perigo,.botao.perigo{background:var(--vermelho);border-color:var(--vermelho);color:#fff}
+button.perigo:hover,.botao.perigo:hover{background:#8c1a0f}
+button.leve{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:3px;font-weight:500}
+button:disabled{opacity:.5;cursor:default}
+
+/* O que abre e fecha: a seta gira */
+summary::marker{content:""}
+summary::-webkit-details-marker{display:none}
+.abre::before{content:"";display:inline-block;width:.5em;height:.5em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 .7em .1em .15em;transition:transform .15s}
+details[open]>.abre::before{transform:rotate(45deg);margin-bottom:.2em}
+
+/* Formulários */
+label{display:block;font-weight:600}
+input,select,textarea{font:400 1em/1.35 "Fira Sans",sans-serif;color:inherit;width:100%;min-height:46px;padding:.5em .7em;border:1.5px solid #8ba3a8;border-radius:10px;background:#fff}
+input:hover,select:hover,textarea:hover{border-color:var(--verde)}
+input[type=checkbox],input[type=radio]{width:1.3em;height:1.3em;min-height:0;accent-color:var(--verde);flex:none}
+textarea{resize:vertical}
+.ajuda{font-size:.88em;color:var(--suave);font-weight:400}
+.erro{color:var(--vermelho);font-weight:500}
+
+/* Faixa que aparece em todas as telas */
+.prototipo{font-size:.82rem;line-height:1.35;color:var(--suave);text-align:center;padding:.7rem 1rem}
+
+@keyframes pulsar{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

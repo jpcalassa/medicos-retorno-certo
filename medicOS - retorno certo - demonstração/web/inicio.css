@@ -1,0 +1,42 @@
+/* Página inicial: a marca em cima, as entradas no meio (a do paciente e as três da equipe) e as instituições embaixo. */
+body{display:flex;flex-direction:column}
+.dentro{width:100%;max-width:70rem;margin:0 auto;padding-inline:1.5rem}
+.capa{background:var(--escuro);color:#fff;flex:1;display:grid;align-items:center;padding:2rem 0 5.5rem}
+.capa .dentro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3rem;align-items:center}
+.capa img{width:clamp(15rem,27vw,21rem);aspect-ratio:1;clip-path:circle(49%)}
+h1{font-size:clamp(2.8rem,6.6vw,5.2rem);letter-spacing:-.03em;line-height:.95}
+.lema{font-size:clamp(1.35rem,2.6vw,1.9rem);font-weight:500;color:var(--marca);line-height:1.2;margin:.8rem 0 1rem}
+.lide{font-size:1.12rem;max-width:37rem}
+.portas{display:grid;grid-template-columns:1.2fr 1fr;gap:1.2rem;margin-top:-3.8rem}
+.portas>*{background:#fff;border:1px solid var(--fio);border-radius:16px;box-shadow:var(--sombra-alta);padding:1.4rem 1.6rem 1.5rem;display:flex;flex-direction:column;gap:.5rem}
+.portas h2{font-size:1.35rem;color:var(--escuro)}
+.portas p{color:var(--suave)}
+.portas .linha,.portas .partes{margin-top:auto}
+.partes{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.portas p+*{padding-top:.5rem}
+.portas .botao{padding-block:.55em}
+.linha{display:flex;gap:.6rem}
+.linha input{text-transform:uppercase;letter-spacing:.06em;font-size:1.1rem}
+.saiba{display:flex;gap:.4rem 2rem;flex-wrap:wrap;padding:1.2rem 0 1.4rem}
+footer{background:#fff;border-top:1px solid var(--fio);padding:1.1rem 0}
+footer .dentro{display:flex;gap:1.2rem 3rem;align-items:center;justify-content:space-between}
+.marcas{display:flex;gap:1.8rem;align-items:center;flex:none}
+.marcas img{height:56px;width:auto}
+.marcas .ufg{border-left:1px solid var(--fio);padding-left:1.8rem;box-sizing:content-box}
+.prototipo{text-align:left;padding:0;max-width:30rem}
+@media (min-width:761px) and (max-height:730px){
+  .capa{padding:1rem 0 4.7rem}
+  .capa img{width:15rem}
+  .saiba{padding:.9rem 0 1rem}
+  footer{padding:.7rem 0}
+}
+@media (max-width:760px){
+  .capa{padding:1.6rem 0 4.6rem}
+  .capa .dentro{grid-template-columns:1fr;gap:1.1rem}
+  .capa img{order:-1;width:7.5rem;margin-left:-.5rem}
+  .portas{grid-template-columns:1fr;margin-top:-3.2rem}
+  footer .dentro{flex-direction:column;align-items:flex-start}
+  .marcas{gap:1.2rem}
+  .marcas img{height:46px}
+  .marcas .ufg{padding-left:1.2rem}
+}

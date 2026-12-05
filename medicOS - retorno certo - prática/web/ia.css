@@ -1,0 +1,33 @@
+body{background:#fff}
+.topo{background:var(--escuro);padding:.45rem 1.2rem}
+.topo a{color:#fff;font-weight:700;text-decoration:none;font-size:1.15rem;letter-spacing:-.01em;display:inline-flex;gap:.4rem;align-items:center}
+.topo img{width:44px;height:44px}
+main{max-width:56rem;margin:0 auto;padding:2rem 1.2rem 3rem;display:grid;gap:2rem}
+h1{font-size:clamp(2rem,6vw,3rem);color:var(--escuro)}
+.lide{font-size:1.25rem;line-height:1.4;font-weight:500;margin-top:-1.1rem}
+h2{font-size:1.4rem;margin-bottom:.5rem;color:var(--verde)}
+section ul,.passos{display:grid;gap:.55rem}
+section>:is(p,ul)+p{margin-top:.6rem}
+.passos{counter-reset:passo;margin-bottom:.9rem}
+section li{padding-left:1.1rem;position:relative}
+section li::before{content:"";position:absolute;left:0;top:.6em;width:.42em;height:.42em;border-radius:50%;background:var(--verde)}
+section .passos li{padding-left:2.1rem}
+section .passos li::before{counter-increment:passo;content:counter(passo);width:1.5rem;height:1.5rem;top:.02em;color:#fff;font-weight:600;font-size:.95rem;line-height:1.5rem;text-align:center}
+details{margin-top:.9rem}
+summary{cursor:pointer;font-weight:600;color:var(--verde)}
+#teste>p{margin-top:.9rem}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.duas>div{background:var(--papel);border-radius:16px;padding:1.2rem 1.4rem 1.4rem}
+.rolagem{overflow-x:auto;margin-top:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.98rem}
+th{text-align:left;font-size:.88rem;color:var(--suave);font-weight:600;padding:.3rem .9rem .4rem 0;border-bottom:2px solid var(--fio);vertical-align:bottom}
+td{padding:.6rem .9rem .6rem 0;border-bottom:1px solid var(--fio);vertical-align:top}
+td.n,th.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+#protocolo{margin-top:.9rem}
+tr.usada td{background:#e6f1f2;font-weight:600}
+tr.usada td:first-child{padding-left:.6rem}
+.rolagem+.ajuda{margin-top:.7rem}
+.sem-teste{border:1.5px solid var(--marca);background:#fffaf0;border-radius:12px;padding:1rem 1.2rem}
+blockquote{border-left:4px solid var(--alarme);padding:.2rem 0 .2rem .9rem;margin:.7rem 0}
+blockquote small{display:block;color:var(--suave)}
+@media (max-width:640px){.duas{grid-template-columns:1fr}}

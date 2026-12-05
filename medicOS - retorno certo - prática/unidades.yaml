@@ -1,0 +1,32 @@
+# UNIDADES E EQUIPE
+#
+# Quem usa o sistema na cidade. A secretaria de saúde preenche este arquivo antes de ligar.
+# Os nomes abaixo são só um exemplo: troque pelos de verdade.
+#
+# Regras:
+#   - "id" é um nome curto, sem espaço nem acento. Não mude depois que o sistema estiver em uso.
+#   - Cada UBS precisa de pelo menos uma pessoa da enfermagem. A primeira da lista recebe os alertas.
+#     Se ela não atender em 15 minutos, o alerta passa para a próxima da mesma UBS.
+#   - O agente comunitário (papel "acs") fica na UBS do bairro dele.
+#   - Tirar alguém da lista não apaga o que essa pessoa já fez. Ela só não aparece mais na entrada.
+
+unidades:
+  - id: upa
+    tipo: upa
+    nome: "UPA Central"
+    endereco: "Avenida Central, 1000"
+    telefone: "(62) 3000-0001"
+  - id: flores
+    tipo: ubs
+    nome: "UBS Jardim das Flores"
+    endereco: "Rua das Rosas, 50"
+    telefone: "(62) 3000-0002"
+
+profissionais:
+  - {id: paula, nome: "Enf. Paula", papel: enfermagem, unidade: upa}
+  - {id: carla, nome: "Enf. Carla", papel: enfermagem, unidade: flores}
+  - {id: rita, nome: "Enf. Rita", papel: enfermagem, unidade: flores}
+  - {id: jorge, nome: "ACS Jorge", papel: acs, unidade: flores}
+
+# Quantos cartões com QR Code existem. Cada um serve para uma pessoa. Dá para aumentar depois, sem mudar os já impressos.
+cartoes: 30

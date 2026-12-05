@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c3b45">
+<title>Retorno Certo: o que a inteligência artificial faz aqui</title>
+<link rel="icon" href="/web/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/web/base.css">
+<link rel="stylesheet" href="/web/ia.css">
+</head>
+<body>
+<header class="topo"><a href="/"><img src="/web/icone.svg" alt="">Retorno Certo</a></header>
+<main>
+  <h1>O que a inteligência artificial faz aqui</h1>
+  <p class="lide">A IA entende o que a pessoa contou. Regras escritas dão a cor do alerta. Quem decide é o profissional.</p>
+
+  <section class="duas">
+    <div><h2>O que ela faz</h2><ul>
+      <li>Transforma a voz em texto.</li>
+      <li>Marca os sinais de perigo da dengue que a pessoa contou e copia a frase exata dela.</li>
+      <li>Preenche idade, exames e datas que a enfermagem dita, para ela conferir.</li>
+    </ul></div>
+    <div><h2>O que ela não faz</h2><ul>
+      <li>Não dá diagnóstico, não receita e não escolhe o grupo da dengue.</li>
+      <li>Não escolhe a cor do alerta.</li>
+      <li>Não escreve para a pessoa. O assistente só usa frases prontas, e nenhuma diz que está tudo bem.</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>Do áudio ao alerta</h2>
+    <ol class="passos">
+      <li><b>A voz vira texto.</b> <span id="voz"></span> O áudio não fica guardado no Retorno Certo.</li>
+      <li><b>Três leituras.</b> Duas IAs diferentes e uma lista de palavras, sem IA, leem o mesmo texto.</li>
+      <li><b>Dúvida vira pergunta.</b> Se elas discordam ou falta um detalhe, o assistente pergunta à pessoa.</li>
+      <li><b>Se a dúvida continua, o alerta sobe para a cor do sinal: amarelo ou vermelho.</b> Todo alerta já nasce com uma pessoa da equipe responsável, que liga e decide. Se ela não atende em 15 minutos, ele passa para outra.</li>
+      <li><b>Com a UBS fechada, a resposta é fixa:</b> procure a UPA ou ligue 192.</li>
+    </ol>
+    <p>Toda frase citada pela IA é procurada na fala original. Se não estiver lá, é descartada. Se a IA cair, a lista de palavras continua, e a equipe é avisada para ler a conversa.</p>
+  </section>
+
+  <section id="teste"><h2>Quanto ela erra</h2><p>Carregando…</p></section>
+
+  <section>
+    <h2>Quanto custa e quem paga</h2>
+    <p>Estimativa: cerca de US$ 0,30 de IA por pessoa, com um áudio por dia durante uma semana, mais o adesivo do cartão. <span id="custo"></span></p>
+    <p>A nossa proposta é que quem paga seja a secretaria municipal de saúde, que já administra os postos do SUS na cidade (<a href="https://www.planalto.gov.br/ccivil_03/leis/l8080.htm" rel="noreferrer">Lei 8.080/1990, art. 18</a>). Falta confirmar com ela.</p>
+  </section>
+
+  <section>
+    <h2>Limites que já conhecemos</h2>
+    <ul>
+      <li>Nunca foi usado com pacientes. Antes de um piloto, precisa de validação clínica e aprovação ética.</li>
+      <li>Só enxerga o que a pessoa conta. Se ela esconder um sinal, o sistema não tem como saber.</li>
+      <li>A voz pode virar texto errado, com barulho ou sotaque forte. Por isso, a pessoa confere o resumo.</li>
+      <li>O áudio vai inteiro para a transcrição. Do texto, o sistema apaga o nome da pessoa, o telefone, o documento e o endereço antes da IA, mas o nome de outra pessoa dito no áudio pode passar.</li>
+      <li>Só acompanha quem vai para casa: Grupo A, Grupo B e alta do Grupo C. Quem está internado fica de fora.</li>
+    </ul>
+  </section>
+
+  <section><h2>De onde vêm as regras</h2><ul id="fontes"></ul><p id="protocolo" class="ajuda"></p></section>
+  <p class="prototipo">Protótipo da equipe MedicOS para o 1º IA Med Challenge 2026. Só usa dados fictícios. <a href="/privacidade">O que acontece com os dados</a></p>
+</main>
+<script type="module" src="/web/ia.js"></script>
+</body>
+</html>

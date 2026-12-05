@@ -1,0 +1,428 @@
+# Protocolo de acompanhamento da dengue
+# ---------------------------------------------------------------------------
+# Este arquivo é lido pelo sistema. Quem é da saúde pode revisar tudo aqui, sem
+# mexer em código: os sinais, as perguntas, as frases e os prazos.
+#
+# Regras para editar:
+#   - Botão tem no máximo 20 letras, e cada pergunta tem no máximo 3 botões
+#     para facilitar a leitura no celular.
+#   - O que está entre {chaves} é preenchido pelo sistema. Não apague.
+#   - Nenhuma frase pode dizer "está tudo bem" nem dar remédio ou diagnóstico.
+#   - Prazo é só o número. Horário vai entre aspas: "08:00".
+#   - Frase com a linha "fechado" tem dois textos. O segundo vale quando o posto
+#     está fechado: ninguém da equipe vai responder na hora, então ele precisa
+#     dizer para onde ir ({urgencia}).
+#   - Depois de editar, rode "python -m app conferir". Ele mostra o que precisa
+#     de correção. A mudança vale quando o sistema é aberto de novo.
+
+doenca: Dengue
+versao: "0.2"
+revisado_por: ""          # nome e profissão de quem revisou. Vazio = ainda é rascunho.
+
+fontes:
+  cartao:
+    titulo: "Cartão de acompanhamento do paciente com suspeita de dengue (manual clínico, p. 80)"
+    link: "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/dengue/dengue-diagnostico-e-manejo-clinico-adulto-e-crianca"
+  manual:
+    titulo: "Dengue: diagnóstico e manejo clínico, adulto e criança. 6ª edição, Ministério da Saúde, 2024"
+    link: "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/dengue/dengue-diagnostico-e-manejo-clinico-adulto-e-crianca"
+  enfermagem:
+    titulo: "Dengue: manual de enfermagem. 3ª edição revisada, Ministério da Saúde, 2026"
+    link: "https://mosquito.saude.es.gov.br/Media/dengue/manuais-do-ms/dengue_manual_enfermagem_3ed_rev.pdf"
+  aps:
+    titulo: "Guia Prático de Arboviroses Urbanas: Atenção Primária à Saúde. Ministério da Saúde"
+    link: "https://bvsms.saude.gov.br/bvs/publicacoes/guia_pratico_arboviroses_urbanas_aps.pdf"
+  equipe:
+    titulo: "Proposta da equipe MedicOS, ainda sem validação"
+    link: ""
+
+# ---------------------------------------------------------------------------
+# PRAZOS
+# ---------------------------------------------------------------------------
+prazos:
+  minutos_para_assumir_alerta: 15          # alerta amarelo ou vermelho sem atender passa para outra pessoa do posto (equipe)
+  minutos_sem_resposta_a_sinal: 15         # falou de um sinal e parou de responder: sobe para a cor do sinal (equipe)
+  horas_para_comecar: 24                   # recebeu o cartão e ainda não conversou: a equipe liga (equipe)
+  horas_ate_segunda_tentativa: 2           # não respondeu ao contato do dia (equipe)
+  horas_ate_virar_visita: 2                # depois da segunda tentativa, vira tarefa do ACS (equipe)
+  minutos_de_tolerancia_do_retorno: 60     # não veio ao retorno combinado (equipe)
+  dia_limite_sem_reavaliacao: 5            # Grupo A: 5º dia da doença (manual, p. 28)
+  horas_sem_febre_para_encerrar: 48        # Grupo B: até 48 h depois da queda da febre (manual, p. 32)
+  aumento_do_hematocrito: 10               # % acima do valor de base (enfermagem, p. 44 e 104)
+  horas_para_chegar_na_urgencia: 2         # encaminhada e não chegou: o alerta volta para o posto (equipe)
+  maximo_de_perguntas: 5                   # por contato, para não cansar a pessoa (equipe)
+
+# ---------------------------------------------------------------------------
+# PÚBLICO. Quem pode ser cadastrado na saída da UPA.
+# O profissional escolhe o grupo de cada pessoa. A IA nunca escolhe.
+# Para acompanhar menos grupos, tire a letra daqui. Exemplo: publico: [B]
+# ---------------------------------------------------------------------------
+publico: [A, B, C]
+
+# ---------------------------------------------------------------------------
+# CONSENTIMENTO. A enfermagem lê este texto para a pessoa antes de mandar os dados
+# à UBS. O sistema guarda o texto exato, quem leu e a hora. Para sair, a pessoa
+# escreve PARAR ou avisa a UBS, que apaga os dados dela.
+# ---------------------------------------------------------------------------
+consentimento: >
+  A UPA vai passar à UBS do seu bairro o seu nome, telefone, endereço, doenças e exames, para acompanhar a sua
+  dengue em casa. Um assistente de inteligência artificial vai perguntar todo dia como você está. O que você contar
+  passa por empresas de fora do Brasil, que transformam a voz em texto e procuram os sinais da dengue. O áudio não
+  fica guardado aqui, e só a equipe que cuida de você lê as respostas. Você pode sair quando quiser, sem perder o
+  atendimento: escreva PARAR ou avise a UBS.
+
+# ---------------------------------------------------------------------------
+# GRUPOS. Quem preenche o grupo é sempre o profissional.
+# "contatos" é a hora em que o assistente chama: uma vez por dia, com o posto aberto.
+# ---------------------------------------------------------------------------
+grupos:
+  A:
+    nome: "Grupo A"
+    descricao: "Sem sinal de alarme e sem condição de risco"
+    retorno: "Quando a febre sumir ou, no máximo, no 5º dia"
+    contatos: ["08:00"]
+    fonte: "manual, p. 28"
+  B:
+    nome: "Grupo B"
+    descricao: "Sem sinal de alarme, com condição de risco ou sangramento de pele"
+    retorno: "Todo dia, até 48 horas sem febre"
+    contatos: ["07:30"]
+    fonte: "manual, p. 31 e 32"
+  C:
+    nome: "Grupo C"
+    descricao: "Tratou um sinal de alarme e recebeu alta"
+    retorno: "Todo dia, até 48 horas sem febre"
+    contatos: ["07:30"]
+    segue: B
+    fonte: "manual, p. 35"
+
+# Se uma destas condições estiver marcada e o profissional escolher o Grupo A,
+# a tela mostra um aviso. A decisão continua sendo do profissional.
+condicoes_de_risco:
+  fonte: "manual, p. 27 (fluxograma)"
+  idade_minima_de_risco: 66               # "adultos >65 anos"
+  lista:
+    - {id: gestante, nome: "Gestante"}
+    - {id: hipertensao, nome: "Hipertensão"}
+    - {id: cardiaca, nome: "Doença do coração"}
+    - {id: diabetes, nome: "Diabetes"}
+    - {id: pulmonar, nome: "DPOC ou asma"}
+    - {id: obesidade, nome: "Obesidade"}
+    - {id: renal, nome: "Doença renal crônica"}
+    - {id: figado, nome: "Doença do fígado"}
+    - {id: sangue, nome: "Doença do sangue"}
+    - {id: acido_peptica, nome: "Úlcera ou gastrite"}
+    - {id: autoimune, nome: "Doença autoimune"}
+
+# ---------------------------------------------------------------------------
+# SINAIS DE ALARME, na ordem do cartão oficial (p. 80 do manual).
+# O primeiro do cartão, "diminuição repentina da febre", é tratado em "febre",
+# mais abaixo: ele chama para o retorno do mesmo dia.
+#
+# Situações possíveis de um sinal:
+#   presente    a pessoa tem o sinal, do jeito que o cartão descreve
+#   falta_saber ela se queixou, mas falta um detalhe para saber se é o sinal
+#   parcial     ela se queixou, mas o detalhe mostra que não é o sinal completo
+#   negado      ela disse que não tem
+#
+# A cor de cada sinal segue a classificação de risco do Ministério da Saúde (manual
+# clínico de 2024, Quadro 2, p. 25; manual de enfermagem de 2026, Quadro 2, p. 24):
+#   amarelo   urgência     sinal de alarme (Grupo C)
+#   vermelho  emergência   sinal de gravidade: choque, sangramento grave, falta de ar (Grupo D)
+# No cartão do paciente, todos são "sinais de alarme": a pessoa procura a unidade.
+#
+# Um sinal parcial deixa o caso verde. Onde está escrito "cor_se_parcial: azul",
+# ele só fica anotado no resumo (cansaço, por exemplo, é comum na dengue).
+# ---------------------------------------------------------------------------
+sinais:
+  - id: dor_barriga
+    cartao: "Dor muito forte e contínua na barriga"
+    nome: "Dor forte e contínua na barriga"
+    resumo: "dor forte na barriga, que não para"
+    resumo_parcial: "dor na barriga, mas sem ser forte e contínua"
+    sem: "a dor contínua na barriga"
+    fonte: "cartao"
+    cor: amarelo  # sinal de alarme: dor abdominal intensa e contínua (Quadro 1, p. 13)
+    pergunta: "Essa dor é forte? Ela para ou fica o tempo todo?"
+    botoes:
+      - {texto: "Forte e não para", vale: presente}
+      - {texto: "Vai e volta", vale: parcial}
+      - {texto: "É fraca", vale: parcial}
+    para_a_ia: >
+      presente: dor na barriga, no estômago ou no pé da barriga que é forte E não para.
+      falta_saber: há dor na barriga, mas falta saber se é forte ou se é contínua
+      (exemplo: "essa dor na barriga que não larga" diz que não para, mas não diz se é forte).
+      parcial: a pessoa deixou claro que a dor é fraca, ou que vai e volta.
+    palavras: ["dor(es)? (muito |bem |bastante )?(forte |intensa |chata )?(aqui )?(n[ao]|d[ao]|no pe da|na boca do) (barriga|estomago|abdomen|ventre)", "(barriga|estomago|ventre) (esta |ta |fica |ficou |vive )?(muito )?(doendo|dolorid\\w+|doi|apertando|queimando|em colica)", "colica forte", "dor abdominal", "pontada\\w* .{0,12}(barriga|estomago)"]
+
+  - id: vomitos
+    cartao: "Vômitos frequentes"
+    nome: "Vômitos frequentes"
+    resumo: "vômitos várias vezes"
+    resumo_parcial: "vômito, mas uma vez só"
+    sem: "os vômitos"
+    fonte: "cartao"
+    cor: amarelo  # sinal de alarme: vômitos persistentes (Quadro 1, p. 13)
+    pergunta: "Quantas vezes você vomitou desde ontem?"
+    botoes:
+      - {texto: "Várias vezes", vale: presente}
+      - {texto: "Uma vez só", vale: parcial}
+      - {texto: "Não vomitei", vale: negado}
+    para_a_ia: >
+      presente: vomitou várias vezes, não para de vomitar, ou vomita tudo o que bebe ou come.
+      falta_saber: falou em vômito sem dizer quantas vezes.
+      parcial: vomitou uma vez só.
+      Só enjoo, sem vomitar, não conta como este sinal.
+    palavras: ["vomit\\w+", "g[ou]mit\\w+", "bot\\w+ (tudo |as tripas )?(pra|para) fora", "provocando", "golfando", "nao (segur\\w+|par\\w+) nada (no estomago|na barriga)", "(bebo|como|tomo) .{0,25}volta\\b"]
+
+  - id: sangramento
+    cartao: "Sangramento de nariz e boca"
+    nome: "Sangramento de nariz ou boca"
+    resumo: "sangramento no nariz ou na boca"
+    resumo_parcial: "dúvida sobre sangramento no nariz ou na boca"
+    sem: "o sangramento"
+    fonte: "cartao"
+    cor: amarelo  # sinal de alarme: sangramento de mucosa (Quadro 1, p. 13)
+    pergunta: "Saiu sangue do nariz, da gengiva ou da boca?"
+    botoes:
+      - {texto: "Saiu", vale: presente}
+      - {texto: "Não saiu", vale: negado}
+      - {texto: "Não tenho certeza", vale: falta_saber}
+    para_a_ia: >
+      presente: qualquer sangue saindo do nariz, da gengiva ou da boca, mesmo pouco
+      (exemplo: "cuspi sangue quando escovei o dente").
+      falta_saber: falou em sangue, mas não dá para saber de onde saiu.
+    palavras: ["sang\\w+ .{0,25}(nariz|gengiva|boca|dente)", "(nariz|gengiva|boca|dente)\\w* .{0,25}sang\\w+", "cusp\\w+ .{0,25}sangue", "escov\\w+ .{0,35}(sangue|vermelh\\w+)"]
+
+  - id: hemorragia
+    cartao: "Hemorragias importantes"
+    nome: "Hemorragia importante"
+    resumo: "sangramento importante"
+    resumo_parcial: "sangramento pequeno"
+    sem: "a hemorragia"
+    fonte: "cartao"
+    cor: vermelho  # sinal de gravidade: sangramento grave (Grupo D, p. 35)
+    pergunta: "Você vomitou sangue, fez cocô preto ou com sangue, ou tem um sangramento forte?"
+    botoes:
+      - {texto: "Sim", vale: presente}
+      - {texto: "Não", vale: negado}
+      - {texto: "Não tenho certeza", vale: falta_saber}
+    para_a_ia: >
+      presente: vômito com sangue ou como borra de café, cocô preto ou com sangue, xixi com sangue,
+      menstruação muito mais forte que o normal ou sangramento que não para.
+    palavras: ["(coco|fezes) .{0,12}(preto|preta|pretas|com sangue|escur\\w+)", "vomit\\w+ .{0,12}sangue", "borra de cafe", "(urina|xixi|mijo) .{0,12}sangue", "menstrua\\w+ .{0,20}(forte|muito|demais|nao para)", "encharc\\w+ .{0,15}absorvente", "hemorragia"]
+
+  - id: urina
+    cartao: "Diminuição do volume de urina"
+    nome: "Pouca urina"
+    resumo: "bem menos xixi que o normal"
+    resumo_parcial: "dúvida sobre a quantidade de xixi"
+    sem: "a diminuição da urina"
+    fonte: "cartao"
+    cor: vermelho  # sinal de choque: oligúria (Grupo D, p. 35)
+    pergunta: "Você está fazendo bem menos xixi do que o normal?"
+    botoes:
+      - {texto: "Bem menos", vale: presente}
+      - {texto: "Está normal", vale: negado}
+      - {texto: "Não reparei", vale: falta_saber}
+    para_a_ia: >
+      presente: urinou pouco, quase nada ou nada, ou bem menos do que costuma.
+      falta_saber: só disse que o xixi está escuro, ou não sabe dizer.
+    palavras: ["(pouco|menos|quase nada de|nada de) (xixi|urina|mijo)", "(xixi|urina|mijo) .{0,15}(pouco|pouquinho|pouca|escur\\w+)", "nao (estou |to |tou )?(fazendo|fiz|faco|consigo fazer|consigo) (xixi|urinar|mijar)", "(quase )?nao (faco xixi|urin\\w+|mij\\w+)", "urin\\w+ (muito )?pouco", "(xixi|urina|mijo) .{0,10}(diminui\\w+|sumi\\w+|secou)", "so .{0,10}(gotinha|pinguinho)\\w*"]
+
+  - id: tontura
+    cartao: "Tontura quando muda de posição (deita, senta, levanta)"
+    nome: "Tontura ao levantar"
+    resumo: "tontura ao levantar"
+    resumo_parcial: "tontura leve, sem relação com levantar"
+    sem: "a tontura ao levantar"
+    fonte: "cartao"
+    cor: amarelo  # sinal de alarme: hipotensão postural ou lipotimia (Quadro 1, p. 13)
+    pergunta: "Essa tontura aparece quando você levanta ou muda de posição?"
+    botoes:
+      - {texto: "Quando levanto", vale: presente}
+      - {texto: "O tempo todo", vale: presente}
+      - {texto: "Não", vale: parcial}
+    para_a_ia: >
+      presente: tontura, vista escura ou sensação de desmaio ao levantar, sentar ou mudar de posição;
+      tontura o tempo todo; ou desmaio.
+      falta_saber: falou em tontura ou cabeça girando sem dizer quando acontece.
+      parcial: deixou claro que a tontura não tem relação com levantar.
+    palavras: ["tont\\w+", "vista (escur\\w+|preta)", "(escureceu|escurece) (a |minha )?vista", "desmai\\w+", "cabeca (esta |ta |fica )?(gira|girando|rodando)", "tudo (roda|rodando|gira|girando)", "perna\\w* bamb\\w+"]
+
+  - id: falta_de_ar
+    cartao: "Dificuldade de respirar"
+    nome: "Dificuldade de respirar"
+    resumo: "dificuldade de respirar"
+    resumo_parcial: "cansaço, sem falta de ar"
+    cor_se_parcial: azul
+    sem: "a dificuldade de respirar"
+    fonte: "cartao"
+    cor: vermelho  # sinal de gravidade: desconforto respiratório (p. 13) e taquipneia (Grupo D, p. 35)
+    pergunta: "Você está com dificuldade de respirar agora?"
+    botoes:
+      - {texto: "Estou", vale: presente}
+      - {texto: "Não estou", vale: negado}
+      - {texto: "Só cansaço no corpo", vale: parcial}
+    para_a_ia: >
+      presente: falta de ar, respiração curta, peito apertado para respirar, não consegue puxar o ar.
+      falta_saber: falou em cansaço no peito ou ofegante sem deixar claro.
+      Cansaço no corpo, sem falar de respiração, não conta como este sinal.
+    palavras: ["falta de ar", "(fico|fiquei|ficando|estou|to|tou) sem ar\\b", "o ar nao (chega|entra|vem)", "(canseira|cansaco) no peito", "sem (o )?folego", "dificuldade (de|para|pra) respirar", "respira\\w+ (curt\\w+|dificil|ruim|mal|com dificuldade)", "ofegante", "puxar o ar", "nao (consigo|estou conseguindo|to conseguindo) respirar", "peito apertado"]
+
+  - id: sonolencia
+    cartao: "Agitação ou muita sonolência"
+    nome: "Muita sonolência ou agitação"
+    resumo: "muito sono ou muita agitação"
+    resumo_parcial: "cansaço, mas consegue levantar e conversar"
+    cor_se_parcial: azul
+    sem: "a sonolência"
+    fonte: "cartao"
+    cor: amarelo  # sinal de alarme: letargia e/ou irritabilidade (Quadro 1, p. 13)
+    pergunta: "Você consegue levantar e conversar normalmente?"
+    botoes:
+      - {texto: "Consigo", vale: parcial}
+      - {texto: "Estou com muito sono", vale: presente}
+      - {texto: "Estou agitado", vale: presente}
+    para_a_ia: >
+      presente: dorme o dia todo e é difícil acordar, está confuso, falando coisa sem sentido,
+      muito agitado ou irritado sem motivo, ou prostrado a ponto de não levantar da cama.
+      falta_saber: disse que está muito mole, muito fraco ou só quer dormir, sem dar detalhe.
+      parcial: cansaço ou moleza, mas levanta e faz as coisas.
+    palavras: ["(muito|muita|tanto) sono", "so quer\\w* (dormir|cama|ficar deitad\\w+)", "(muito|bem) mole", "dorm\\w+ (o dia (todo|inteiro)|desde)", "sonolen\\w+", "agitad\\w+", "confus\\w+", "nao (consig\\w+|conseg\\w+|aguent\\w+) (nem )?(me )?(levantar|sentar)", "(dificil|custa\\w*) (de |a |para |pra )?(acordar|abrir o olho)", "coisas? sem sentido", "delirando", "variando", "prostrad\\w+", "irritad\\w+"]
+
+  - id: suor_frio
+    cartao: "Suor frio"
+    nome: "Suor frio"
+    resumo: "suor frio"
+    resumo_parcial: "suor, mas sem a pele fria"
+    sem: "o suor frio"
+    fonte: "cartao"
+    cor: vermelho  # sinal de choque: extremidades frias (Grupo D, p. 35)
+    pergunta: "Você está suando frio, com a pele gelada?"
+    botoes:
+      - {texto: "Estou", vale: presente}
+      - {texto: "Tive, mas passou", vale: parcial}
+      - {texto: "Não", vale: negado}
+    para_a_ia: >
+      presente: suor frio, pele, mãos ou pés gelados e úmidos.
+      falta_saber: disse que está suando muito, sem dizer se é frio.
+      parcial: suor porque a febre baixou ou por calor, com a pele quente.
+    palavras: ["suo\\w* (muito )?fri\\w+", "suando (muito )?frio", "suador frio", "suando (muito|demais|bastante)", "(mao|maos|pe|pes|pele|corpo) (esta |ta |estao |tao |fica |ficou |ficam )?(bem |muito |toda |todo |tudo )?(gelad\\w+|fri[ao]s?\\b)"]
+
+# ---------------------------------------------------------------------------
+# FEBRE. No cartão, "diminuição repentina da febre" é o primeiro sinal de alarme.
+# Aqui, o primeiro dia sem febre chama para o retorno do mesmo dia (verde).
+# ---------------------------------------------------------------------------
+febre:
+  cartao: "Diminuição repentina da febre"
+  fonte: "cartao"
+  para_a_ia: >
+    sim: teve febre hoje, ou a febre baixou um pouco mas ainda existe.
+    nao: acordou sem febre, a febre sumiu, passou ou foi embora, ou diz que hoje não teve.
+    nao_falou: não falou de febre. Dizer que "melhorou" não é dizer que está sem febre.
+  palavras_nao: ["sem (a )?febre", "nao (tive|tenho|to com|tou com|estou com|tem|deu|senti) (mais )?(a )?febre", "febre .{0,12}(passou|sumiu|acabou|foi embora|foi-se|cedeu|parou|nao voltou)"]
+  palavras_sim: ["(com|tive|tenho|deu|dando|teve) (muita |um pouco de |uma |a )?febre", "febre (alta|baixa|de 3\\d|de quarenta|continua|voltou|nao (passa|baixa|cede|abaixa|larga))", "ardendo (em|de) febre", "febril"]
+
+# ---------------------------------------------------------------------------
+# OUTRAS PERGUNTAS DO DIA
+# ---------------------------------------------------------------------------
+perguntas:
+  febre:
+    texto: "Você teve febre hoje?"
+    botoes:
+      - {texto: "Tive febre", vale: sim}
+      - {texto: "Sem febre", vale: nao}
+      - {texto: "Não sei", vale: nao_sabe}
+  remedio_febre:
+    texto: "Você tomou remédio para febre nas últimas 6 horas?"
+    botoes:
+      - {texto: "Tomei", vale: sim}
+      - {texto: "Não tomei", vale: nao}
+      - {texto: "Não sei", vale: nao_sabe}
+  lista:
+    texto: "Apareceu algum destes sinais? Dor forte na barriga, vômitos, sangramento, tontura ao levantar, pouco xixi, falta de ar, muito sono ou suor frio."
+    botoes:
+      - {texto: "Nenhum deles", vale: nenhum}
+      - {texto: "Apareceu", vale: apareceu}
+  qual_sinal:
+    texto: "Qual deles? Pode falar ou escrever do seu jeito."
+    botoes: []
+  liquidos:
+    texto: "Está conseguindo beber bastante líquido?"
+    botoes:
+      - {texto: "Sim, bastante", vale: bem}
+      - {texto: "Pouco", vale: pouco}
+      - {texto: "Não consigo", vale: nao_consegue}
+
+# Pedaços usados para montar o "Entendi assim: ...". Os dos sinais ficam em cada sinal.
+resumos:
+  febre: {sim: "febre hoje", nao: "sem febre hoje", nao_sabe: "dúvida se teve febre"}
+  liquidos: {bem: "bebendo bastante líquido", pouco: "bebendo pouco líquido", nao_consegue: "sem conseguir beber líquido"}
+  disposicao: {pior: "se sentindo pior"}
+  vai_ao_retorno: {nao: "não vai ao retorno"}
+  nenhum_sinal: "nenhum sinal de perigo"
+  duvida: "dúvida sobre {sinal}"
+  nada: "nada de novo"
+
+# ---------------------------------------------------------------------------
+# FRASES APROVADAS. O assistente só fala o que está aqui.
+# ---------------------------------------------------------------------------
+frases:
+  boas_vindas:
+    texto: "Oi! Sou o assistente do Retorno Certo. Sou uma inteligência artificial, não sou médico nem enfermeiro. Posso perguntar todo dia como você está e mostrar as respostas à equipe do posto de saúde (UBS)?"
+    botoes: ["Pode", "Não quero", "Falar com uma pessoa"]
+  como_esta:
+    texto: "{saudacao}! Como você está hoje? Pode mandar áudio ou escrever."
+  aceitou:
+    texto: "Combinado. Se quiser parar, é só escrever PARAR. Agora me conte: como você está hoje? Pode mandar áudio ou escrever."
+  recusou:
+    texto: "Tudo certo, não vou mandar mensagens. A equipe da UBS vai acompanhar você por telefone ou visita. Se aparecer um sinal de alarme do cartão, não espere: vá à unidade indicada nele."
+  parou:
+    texto: "Parei. Avisei a equipe da UBS, que vai acompanhar você por telefone ou visita. Se também não quiser isso, avise a equipe, e seus dados são apagados. Se aparecer um sinal de alarme do cartão, não espere: vá à unidade indicada nele."
+  saiu:
+    texto: "Você saiu do acompanhamento, e a UBS apagou seu telefone, endereço, idade, doenças, exames e conversa. Se a febre voltar ou aparecer um sinal de alarme do cartão, procure uma unidade de saúde ou ligue 192."
+  conferir:
+    texto: "Entendi assim: {resumo}. Está certo?"
+    botoes: ["Está certo", "Corrigir"]
+  corrigir:
+    texto: "Sem problema. O que eu entendi errado? Pode falar ou escrever."
+  sinal_de_alarme:
+    texto: "Isso é um sinal de alarme. Pegue o cartão e vá agora à unidade indicada nele: {urgencia}. Se não conseguir ir, ligue 192. Já avisei a equipe."
+    fechado: "Isso é um sinal de alarme, e a UBS está fechada. Pegue o cartão e vá agora à unidade indicada nele: {urgencia}. Se não conseguir ir, ligue 192."
+  na_duvida:
+    texto: "Fiquei em dúvida e prefiro não arriscar. Já avisei a equipe, que vai falar com você. Se piorar, não espere: vá à unidade indicada no cartão, {urgencia}, ou ligue 192."
+    fechado: "Fiquei em dúvida, e a UBS está fechada. Não espere: vá agora à unidade indicada no cartão, {urgencia}, ou ligue 192."
+  febre_passou:
+    texto: "Quando a febre some, a equipe precisa examinar você de novo. Seu retorno é {quando}, na UBS {posto}. Vá mesmo que se sinta melhor."
+  sem_sinal_novo_a:
+    texto: "Anotei e mandei para a equipe. Seu retorno é no dia em que a febre sumir ou, no máximo, {quando}, na UBS {posto}. Se aparecer um sinal de alarme do cartão, não espere: vá à unidade indicada nele."
+  sem_sinal_novo_b:
+    texto: "Anotei e mandei para a equipe. Seu próximo retorno é {quando}, na UBS {posto}. Vá mesmo que se sinta melhor. Se aparecer um sinal de alarme do cartão, não espere: vá à unidade indicada nele."
+  pergunta_para_equipe:
+    texto: "Quem responde isso é a equipe. Já passei sua pergunta."
+    fechado: "Quem responde isso é a equipe. A UBS está fechada e abre {abre}. Se não der para esperar, vá à {urgencia}."
+  falar_com_pessoa:
+    texto: "Já pedi para alguém da equipe falar com você. Se aparecer um sinal de alarme do cartão, não espere: vá à unidade indicada nele."
+    fechado: "A UBS está fechada e abre {abre}. Já deixei seu pedido. Se não der para esperar ou aparecer um sinal de alarme do cartão, vá à {urgencia} ou ligue 192."
+  sem_resposta:
+    texto: "Ainda não tive notícias suas hoje. Quer que a equipe ligue?"
+    botoes: ["Quero", "Já respondo aqui"]
+  nao_entendi:
+    texto: "Não consegui entender. Pode falar de novo, com outras palavras?"
+  audio_falhou:
+    texto: "Não consegui ouvir esse áudio. Pode mandar de novo ou escrever?"
+  ja_avisei:
+    texto: "Já mandei para a equipe. Se a orientação foi ir à unidade, não espere a resposta: vá agora ou ligue 192."
+    fechado: "A UBS está fechada e abre {abre}. Não espere a resposta: se tem um sinal de alarme do cartão ou está em dúvida, vá agora à {urgencia} ou ligue 192."
+  chamada_de_video:
+    texto: "{profissional}, da equipe de saúde, quer falar com você por vídeo. Toque para abrir."
+  encaminhar_urgencia:
+    texto: "{profissional} pediu para você ir agora a esta unidade: {urgencia}. Leve o cartão. Se não conseguir ir, ligue 192."
+  novo_retorno:
+    texto: "{profissional} marcou seu retorno: {quando}, na UBS {posto}. Vá mesmo que se sinta melhor."
+  encerrado:
+    texto: "A equipe encerrou o seu acompanhamento. Não vou mais mandar mensagens. Se a febre voltar ou aparecer um sinal de alarme do cartão, procure uma unidade de saúde."
+  ia_fora_do_ar:
+    texto: "Recebi sua mensagem e já mandei para a equipe ler. Se aparecer um sinal de alarme do cartão, não espere: vá à unidade indicada nele."
+    fechado: "Recebi sua mensagem, mas a UBS está fechada e abre {abre}. Se tem um sinal de alarme do cartão ou está em dúvida, não espere: vá à {urgencia} ou ligue 192."
