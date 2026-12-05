@@ -6,9 +6,9 @@ services:
     runtime: python
     plan: free
     region: virginia                 # a mais perto do Brasil
-    rootDir: "medicOS - retorno certo - demonstração"
-    buildCommand: pip install -r requirements.txt
-    startCommand: python -m app
+    # O Render não aceita acento em "rootDir". Por isso, os comandos entram na pasta.
+    buildCommand: cd "medicOS - retorno certo - demonstração" && pip install -r requirements.txt
+    startCommand: cd "medicOS - retorno certo - demonstração" && python -m app
     healthCheckPath: /saude
     envVars:
       - key: CHAVE_SECRETA           # cole a do site antigo, para manter o PIN e os códigos dos cartões
