@@ -12,6 +12,8 @@ Todo dia, um assistente de IA pergunta como está quem saiu da UPA com suspeita 
 
 **Para ver funcionando:** https://medicos-retorno-certo.onrender.com (a versão de demonstração). No plano grátis, o site leva cerca de 1 minuto para acordar.
 
+**PIN da equipe: 628096.** Ele abre as três partes da equipe: UPA (`/upa`), UBS (`/ubs`) e agente comunitário (`/acs`). O paciente entra pelo QR Code do cartão, sem PIN. No canto de cima da tela da equipe, clique no nome e no relógio para ir às cenas da demonstração.
+
 ## As duas pastas
 
 | Pasta | O que é |
