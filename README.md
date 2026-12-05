@@ -10,7 +10,7 @@ Todo dia, um assistente de IA pergunta como está quem saiu da UPA com suspeita 
 
 **Protótipo sem validação clínica. Só usa dados fictícios.**
 
-**Para ver funcionando:** https://retorno-certo.onrender.com (a versão de demonstração). No plano grátis, o site leva cerca de 1 minuto para acordar.
+**Para ver funcionando:** https://medicos-retorno-certo.onrender.com (a versão de demonstração). No plano grátis, o site leva cerca de 1 minuto para acordar.
 
 ## As duas pastas
 
