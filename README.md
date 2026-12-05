@@ -45,7 +45,7 @@ Funciona melhor com duas telas: o computador para a equipe e o celular para o pa
 
 ### 3. Teste outros pacientes
 
-Leia um QR Code com o celular, ou abra o link. Digite os 4 números e fale a frase.
+Leia um QR Code com o celular, ou abra o link. Digite os 4 números e fale a frase. O assistente pode fazer outras perguntas, como "Você teve febre hoje?": responda como quiser.
 
 ![QR Codes dos cartões de teste](imagens/qr-codes.png)
 
