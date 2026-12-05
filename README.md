@@ -15,7 +15,7 @@ Quem sai da UPA com suspeita de dengue vai para casa e precisa voltar à UBS no 
 | | |
 |---|---|
 | **Site** | https://medicos-retorno-certo.onrender.com (na primeira visita, pode levar 1 minuto para acordar) |
-| **PIN da equipe** | **628096** |
+| **PIN da equipe** | **123456** |
 | **Senha do paciente** | Os 4 últimos números do telefone. Nos cartões de teste: 0002, 0003, 0004, 0005 e 0006 |
 
 Tudo acontece na hora real, com pessoas fictícias. A fila da UBS já tem pessoas acompanhadas. Use só dados inventados: não conte nada real sobre a sua saúde.
@@ -24,7 +24,7 @@ Funciona melhor com duas telas: o computador para a equipe e o celular para o pa
 
 ### 1. Entre como equipe
 
-1. Abra o site e clique em **UPA**. Digite o PIN **628096**.
+1. Abra o site e clique em **UPA**. Digite o PIN **123456**.
 2. Abra mais duas abas, com o endereço terminado em [`/ubs`](https://medicos-retorno-certo.onrender.com/ubs) e em [`/acs`](https://medicos-retorno-certo.onrender.com/acs). Elas já abrem sem pedir o PIN.
 
 | Aba | Telas | O que faz |
