@@ -1,0 +1,21 @@
+# Receita para publicar no Render (https://render.com) a versão de demonstração.
+# No Render: New > Blueprint > escolha este repositório. Ele pede as chaves uma por uma.
+services:
+  - type: web
+    name: medicos-retorno-certo
+    runtime: python
+    plan: free
+    region: virginia                 # a mais perto do Brasil
+    rootDir: "medicOS - retorno certo - demonstração"
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m app
+    healthCheckPath: /saude
+    envVars:
+      - key: CHAVE_SECRETA           # cole a do site antigo, para manter o PIN e os códigos dos cartões
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: PIN_EQUIPE              # o mesmo PIN do site antigo
+        sync: false
