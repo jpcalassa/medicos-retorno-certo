@@ -19,7 +19,6 @@ details li{margin:.5rem 0 0 1.1rem;list-style:disc}
 .quem{display:grid;gap:1rem}
 .quem label{font-size:1.15rem}
 .quem input{font-size:2rem;letter-spacing:.35em;text-align:center;min-height:72px;border-radius:16px}
-.equipe{border:2px solid var(--marca);background:#fffaf0;border-radius:14px;padding:.9rem 1rem;font-size:1rem;display:grid;gap:.6rem}
 .instalar,.notificacoes{border:1px solid var(--fio);background:#fff;border-radius:14px;padding:.8rem 1rem;font-size:1rem}
 .instalar p,.notificacoes p{margin:.25rem 0 .6rem}
 .instalar button,.notificacoes button{min-height:48px}

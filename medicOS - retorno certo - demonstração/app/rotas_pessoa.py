@@ -70,7 +70,6 @@ async def cartao(codigo: str, request: Request):
     return {
         "codigo": bonito, "ativo": bool(paciente), "voz_no_servidor": voz.ligada(), "voz": config.VOZ,
         "ensaio": config.DEMONSTRACAO and equipe and achado["numero"] == 1,
-        "equipe": equipe, "paciente_id": achado["paciente_id"] if equipe else None,
         "em_conversa": bool(paciente and _confirmado(request, paciente)),
         "urgencia": paciente and banco.um("SELECT nome, endereco, telefone FROM unidades WHERE id = ?", paciente["urgencia_id"]),
         "posto": paciente and banco.um("SELECT nome, endereco, telefone FROM unidades WHERE id = ?", paciente["posto_id"]),

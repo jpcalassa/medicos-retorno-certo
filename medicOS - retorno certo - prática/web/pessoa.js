@@ -69,10 +69,6 @@ function Chegada({ cartao, abrir, erro }) {
   const [conferindo, setConferindo] = useState(false);
   if (conferindo) return html`<main class="chegada"><${QuemE} abrir=${abrir} erro=${erro} voltar=${() => setConferindo(false)} /><${Alarme} urgencia=${cartao.urgencia} /></main><${Prototipo} />`;
   return html`<main class="chegada">
-    ${cartao.equipe && html`<div class="equipe">
-      <span>Você entrou como equipe de saúde.</span>
-      <a class="botao" href=${cartao.ativo ? `/ubs#/pessoa/${cartao.paciente_id}` : `/upa#/saida/${cartao.codigo}`}>${cartao.ativo ? "Abrir a ficha" : "Cadastrar este cartão"}</a>
-    </div>`}
     ${!cartao.ativo && html`<h1>Este cartão não está ativo</h1><p>Peça ajuda à equipe de enfermagem. Se aparecer um sinal de alarme do cartão, não espere: procure uma unidade de saúde ou ligue 192.</p>`}
     ${cartao.ativo && html`
       <h1>Como você está hoje?</h1>
