@@ -56,11 +56,15 @@ def reiniciar() -> None:
     cartoes.criar(CARTOES)
 
 
+# O site abre no começo da história, pronto para a demonstração: a Dona Lúcia saindo da UPA.
+CENA_INICIAL = "domingo"
+
+
 def preparar(p: Protocolo) -> None:
-    """Na primeira vez que o sistema abre, ou quando a lista de profissionais daqui mudou, monta a terça-feira de manhã."""
+    """Na primeira vez que o sistema abre, ou quando a lista de profissionais daqui mudou, monta a cena inicial."""
     if {x["id"] for x in banco.todos("SELECT id FROM profissionais")} != {x[0] for x in PROFISSIONAIS}:
         reiniciar()
-        ir_para_cena(p, "terca")
+        ir_para_cena(p, CENA_INICIAL)
 
 
 def ir_para_cena(p: Protocolo, id_da_cena: str) -> None:
