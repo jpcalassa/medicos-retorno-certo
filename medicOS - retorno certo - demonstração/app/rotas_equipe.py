@@ -420,6 +420,14 @@ async def so_na_demonstracao() -> None:
         raise HTTPException(403, "O modo de demonstração está desligado.")
 
 
+@rotas.post("/equipe/demonstracao/recomecar", dependencies=[Depends(so_na_demonstracao)])
+async def recomecar(request: Request, profissional: dict = Quem):
+    """Apaga os ensaios e monta a história de novo, no relógio de verdade."""
+    demonstracao.recomecar(request.app.state.protocolo)
+    await rotina.dar_uma_volta(request.app.state.assistente)
+    return {"ok": True}
+
+
 @rotas.post("/equipe/demonstracao/cena", dependencies=[Depends(so_na_demonstracao)])
 async def cena(dados: Cena, request: Request, profissional: dict = Quem):
     demonstracao.ir_para_cena(request.app.state.protocolo, dados.id)

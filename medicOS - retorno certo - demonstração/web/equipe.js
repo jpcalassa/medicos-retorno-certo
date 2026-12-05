@@ -88,7 +88,7 @@ function Dentro({ eu, telas, tela, id, irPara }) {
     <header class="cabeca">
       <a class="marca" href="/" aria-label="Ir para a página inicial"><img src="/web/icone.svg" alt="" /><span>Retorno Certo</span></a>
       <nav>${telas.map((t) => html`<a key=${t.id} href=${"#/" + t.id} aria-current=${t === tela ? "page" : null}>${t.nome}${contagem[t.id] > 0 && html`<b>${contagem[t.id]}</b>`}</a>`)}</nav>
-      <${Controle} eu=${eu} agora=${agora} buscar=${buscar} irPara=${irPara} />
+      <${Controle} eu=${eu} buscar=${buscar} irPara=${irPara} />
     </header>
     ${naFila.filter((p) => p.alerta?.passou_em && !p.alerta.assumido_em).map((p) => html`<div class="faixa chamada" key=${p.id} role="alert"><${Icone} nome="alerta" />
       ${p.alerta.dono}, o alerta de ${p.nome} passou para você. Está esperando ${faz(p.alerta.desde, agora)}. <a href=${`#/pessoa/${p.id}`}>Abrir</a></div>`)}

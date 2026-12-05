@@ -33,6 +33,13 @@ function PrimeiroAudio({ pronto, outra }) {
     </section></main>`;
 }
 
+/** A data de n dias antes de agora, como o campo de data pede: "2026-12-02". */
+const diasAtras = (agora, n) => {
+  const dia = new Date(agora.slice(0, 10) + "T12:00:00Z");
+  dia.setUTCDate(dia.getUTCDate() - n);
+  return dia.toISOString().slice(0, 10);
+};
+
 const VAZIO = { codigo: "", nome: "", telefone: "", endereco: "", idade: "", inicio_sintomas: "", condicoes: [], grupo: "", hematocrito: "", plaquetas: "", posto_id: "", retorno: "", autorizou: false };
 
 function Cadastro({ eu, codigo, agora, aoSalvar }) {
@@ -42,8 +49,7 @@ function Cadastro({ eu, codigo, agora, aoSalvar }) {
   const [todasAsCondicoes, setTodasAsCondicoes] = useState(false);
   const [retornoManual, setRetornoManual] = useState(false);
   const [erro, setErro] = useState("");
-  const domingo = eu.cenas.find((cena) => cena.id === "domingo")?.quando.slice(0, 10);
-  const ensaio = agora.slice(0, 10) === domingo;
+  const ensaio = Boolean(eu.celular);                          // na demonstração, o cartão 1 em branco já vem com a Dona Lúcia
   useEffect(() => {
     let ativo = true;
     api("/equipe/cartoes").then(({ cartoes }) => {
@@ -53,7 +59,7 @@ function Cadastro({ eu, codigo, agora, aoSalvar }) {
       if (ensaio && primeiro && (!codigo || codigo.replace("-", "") === primeiro.codigo)) {
         setC((anterior) => anterior.nome || anterior.telefone ? anterior : {
           ...anterior, codigo: primeiro.bonito, nome: "Lúcia Andrade", telefone: "(62) 90000-0001",
-          endereco: "Rua das Acácias, 120", idade: "68", inicio_sintomas: "2026-12-05",
+          endereco: "Rua das Acácias, 120", idade: "68", inicio_sintomas: diasAtras(agora, 3),
           condicoes: ["hipertensao"], grupo: "B", hematocrito: "38", plaquetas: "165000",
         });
       }
@@ -180,7 +186,7 @@ function Ditado({ eu, receber, ensaio }) {
   async function exemplo() {
     setEstado("lendo"); setAviso("");
     try {
-      const texto = "68 anos, hipertensão, sintomas desde sábado, hematócrito 38%, plaquetas 165 mil.";
+      const texto = "68 anos, hipertensão, sintomas há três dias, hematócrito 38%, plaquetas 165 mil.";
       const r = await api(`/equipe/ditado?texto=${encodeURIComponent(texto)}`, {});
       if (!r.ficha) throw new Error(r.erro);
       receber(r); setEstado("pronto");

@@ -10,7 +10,7 @@ O Retorno Certo quer fazer quem tem suspeita de dengue voltar à UBS (posto de s
 
 Protótipo da equipe MedicOS para o 1º IA Med Challenge 2026, Trilha 1 (Desafio Conecta APS). **Não tem validação clínica e só usa dados fictícios.**
 
-**Esta é a versão de demonstração:** já vem com UPA, UBS, equipe e pessoas fictícias, duas cenas prontas (domingo, na saída da UPA, e terça, em casa) e um botão para adiantar o relógio. A versão prática, sem nada disso, fica na pasta `medicOS - retorno certo - prática`.
+**Esta é a versão de demonstração:** já vem com UPA, UBS, equipe e pessoas fictícias, e a história pronta, na hora real: quando o site abre, a Dona Lúcia já saiu da UPA e está em casa. Um botão recomeça a história. A versão prática, sem nada disso, fica na pasta `medicOS - retorno certo - prática`.
 
 ## Como funciona
 
@@ -107,7 +107,7 @@ O resto:
 | `app/main.py`, `config.py`, `banco.py`, `modelos.py`, `protocolo.py` | Liga tudo, lê as configurações, guarda os dados e confere o protocolo ao abrir |
 | `app/voz.py`, `video.py`, `cartoes.py` | Voz para texto, chamada de vídeo e QR Code |
 | `app/agenda.py`, `painel.py`, `relogio.py` | Horários de retorno, dados das telas e relógio simulado |
-| `app/demonstracao.py` | Pessoas fictícias e as duas cenas da demonstração |
+| `app/demonstracao.py` | Pessoas fictícias e a história da demonstração |
 | `app/conferir.py` | Diz o que está pronto e o que falta |
 | `web/` | As telas. A logo é um arquivo só, `web/icone.svg`. As da equipe começam em `web/equipe.js`, que abre a parte pelo endereço (`/upa`, `/ubs` ou `/acs`), e cada tela fica em `web/equipe/` |
 | `avaliacao/resultados.json` | O resultado do teste preliminar da IA |

@@ -71,7 +71,7 @@ O endereço muda cada vez que o programa é ligado, então **não imprima os car
 
 ## 4. Imprimir os cartões, só depois do passo 3
 
-1. Abra o **endereço público**, entre como equipe, clique no canto de cima, onde estão o nome e o relógio, e em **Imprimir os cartões**. Se a página mostrar um aviso em vermelho, ainda não é hora.
+1. Abra o **endereço público**, entre como equipe, clique no nome, no canto de cima, e em **Imprimir os cartões**. Se a página mostrar um aviso em vermelho, ainda não é hora.
 2. Imprima em A4, tamanho real (100%), frente e verso, virando pela borda longa.
 3. Antes de recortar, leia dois ou três códigos com celulares diferentes.
 

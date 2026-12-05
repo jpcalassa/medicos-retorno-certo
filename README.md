@@ -22,7 +22,7 @@ Quem sai da UPA com suspeita de dengue vai para casa e precisa voltar à UBS no 
 | Agente comunitário | **ACS** | As visitas a fazer |
 | Paciente | **Sou paciente** | A conversa com o assistente, pelo QR Code do cartão |
 
-Na tela da equipe, clique no nome, no canto de cima, para escolher uma cena pronta da história.
+A história já começa pronta, na hora real: a Dona Lúcia saiu da UPA e está em casa. Para apagar os testes, clique no nome, no canto de cima, e em **Recomeçar a demonstração**.
 
 ## Como funciona
 
@@ -37,7 +37,7 @@ A IA **não** dá diagnóstico, não escolhe a cor do alerta e não escreve para
 
 | Pasta | O que é |
 |---|---|
-| [`medicOS - retorno certo - demonstração`](medicOS%20-%20retorno%20certo%20-%20demonstração/) | A versão do site e do vídeo, com pessoas fictícias e cenas prontas |
+| [`medicOS - retorno certo - demonstração`](medicOS%20-%20retorno%20certo%20-%20demonstração/) | A versão do site e do vídeo, com pessoas fictícias e a história pronta |
 | [`medicOS - retorno certo - prática`](medicOS%20-%20retorno%20certo%20-%20prática/) | Como funcionaria na cidade: começa vazia, e a UPA, a UBS e a equipe vêm do arquivo `unidades.yaml` |
 
 O README de cada pasta tem os detalhes: regras e fontes, privacidade, limites e o que foi testado.

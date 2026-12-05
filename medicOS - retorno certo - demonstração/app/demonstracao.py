@@ -1,7 +1,7 @@
-"""Dados fictícios e as duas cenas da demonstração. Todas as pessoas, telefones e unidades daqui são inventados.
+"""Dados fictícios e a história da demonstração. Todas as pessoas, telefones e unidades daqui são inventados.
 
-Cada cena leva o relógio até o momento certo e completa o que ainda não aconteceu.
-Se a equipe fez o cadastro da Dona Lúcia ao vivo, ele é mantido. Se não fez, a cena cria.
+No site, a história acontece na hora real: ao abrir, o que vai de domingo até terça, 8h, já passou (veja recomecar).
+As duas cenas com relógio simulado ficaram só para os testes, que conferem datas fixas.
 """
 from datetime import date, datetime, timedelta
 
@@ -56,15 +56,29 @@ def reiniciar() -> None:
     cartoes.criar(CARTOES)
 
 
-# O site abre no começo da história, pronto para a demonstração: a Dona Lúcia saindo da UPA.
-CENA_INICIAL = "domingo"
-
-
 def preparar(p: Protocolo) -> None:
-    """Na primeira vez que o sistema abre, ou quando a lista de profissionais daqui mudou, monta a cena inicial."""
+    """Na primeira vez que o sistema abre, ou quando a lista de profissionais daqui mudou, monta a história."""
     if {x["id"] for x in banco.todos("SELECT id FROM profissionais")} != {x[0] for x in PROFISSIONAIS}:
-        reiniciar()
-        ir_para_cena(p, CENA_INICIAL)
+        recomecar(p)
+
+
+def recomecar(p: Protocolo) -> None:
+    """A história no relógio de verdade, sem cenas: o que aconteceu de domingo até terça, 8h, termina agora.
+
+    Tudo é adiantado pelo mesmo tanto. Assim, os prazos e o dia da doença ficam como na história.
+    A Dona Lúcia fica de fora: a UPA a cadastra ao vivo, no cartão 1, e logo depois ela conta como está.
+    """
+    reiniciar()
+    real = relogio.agora()
+    agora = real.replace(minute=real.minute // 30 * 30, second=0)        # horários redondos, como os da agenda
+    desloc = agora - TERCA.replace(hour=8)
+    for nome, quando, acontecer in _acontecimentos(p, desloc):
+        if nome.startswith("lucia"):
+            continue
+        relogio.ir_para(quando)
+        acontecer()
+    banco.guardar_ajuste("avanco_do_relogio", "0")
+    alertas.ver()                     # tudo começa visto: o que acontecer daqui em diante aparece como novo na fila
 
 
 def ir_para_cena(p: Protocolo, id_da_cena: str) -> None:
@@ -84,10 +98,15 @@ def ir_para_cena(p: Protocolo, id_da_cena: str) -> None:
 
 # ---------------------------------------------------------------- o que acontece em cada hora
 
-def _acontecimentos(p: Protocolo):
-    """(nome, quando, função). A ordem é a do tempo."""
+def _acontecimentos(p: Protocolo, desloc: timedelta = timedelta()):
+    """(nome, quando, função). A ordem é a do tempo. O deslocamento leva a história para o relógio de verdade."""
+    dias = timedelta(days=((TERCA.replace(hour=8) + desloc).date() - TERCA.date()).days)
+
     def as_(dia: datetime, horario: str) -> datetime:
-        return datetime.combine(dia.date(), datetime.strptime(horario, "%H:%M").time())
+        return datetime.combine(dia.date(), datetime.strptime(horario, "%H:%M").time()) + desloc
+
+    def inicio(dia: date) -> date:                  # o início dos sintomas anda os mesmos dias que a terça
+        return dia + dias
 
     def fazer(acao, *dados, **campos):
         return lambda: acao(p, *dados, **campos)
@@ -97,26 +116,26 @@ def _acontecimentos(p: Protocolo):
 
     lista = [
         # Antônio: a febre sumiu, e ele não voltou ao posto. O agente vai até a casa.
-        ("antonio", as_(DOMINGO, "09:00"), fazer(_cadastrar, 2, 71, ["diabetes"], date(2026, 12, 4), "Rua dos Ipês, 33", 41, 150000, as_(SEGUNDA, "16:30"))),
+        ("antonio", as_(DOMINGO, "09:00"), fazer(_cadastrar, 2, 71, ["diabetes"], inicio(date(2026, 12, 4)), "Rua dos Ipês, 33", 41, 150000, as_(SEGUNDA, "16:30"))),
         ("antonio segunda", as_(SEGUNDA, "07:38"), fazer(_conversar, 2, sem_febre, "A febre passou. Já estou bem melhor.")),
         ("antonio faltou", as_(SEGUNDA, "17:50"), fazer(_faltar, 2)),
         ("antonio visita", as_(TERCA, "07:40"), fazer(_pedir_visita, 2, "Faltou ao retorno e não atende o telefone.")),
         # Raimundo: não respondeu na segunda, e o agente já foi até a casa.
-        ("raimundo", as_(DOMINGO, "16:00"), fazer(_cadastrar, 6, 66, ["hipertensao"], date(2026, 12, 5), "Rua dos Lírios, 210", 42, 158000, as_(SEGUNDA, "11:00"))),
+        ("raimundo", as_(DOMINGO, "16:00"), fazer(_cadastrar, 6, 66, ["hipertensao"], inicio(date(2026, 12, 5)), "Rua dos Lírios, 210", 42, 158000, as_(SEGUNDA, "11:00"))),
         ("raimundo sumiu", as_(SEGUNDA, "11:30"), fazer(_nao_responder, 6)),
         ("raimundo visita", as_(SEGUNDA, "15:10"), fazer(_visitar, 6, "Estava com o celular desligado. Sem sinais de perigo. Avisei do novo retorno.", as_(TERCA, "11:00"))),
         # Marina: a febre sumiu, e ela voltou ao posto no mesmo dia.
-        ("marina", as_(DOMINGO, "17:30"), fazer(_cadastrar, 3, 24, ["pulmonar"], date(2026, 12, 4), "Rua das Violetas, 5", 37, 201000, as_(SEGUNDA, "10:30"))),
+        ("marina", as_(DOMINGO, "17:30"), fazer(_cadastrar, 3, 24, ["pulmonar"], inicio(date(2026, 12, 4)), "Rua das Violetas, 5", 37, 201000, as_(SEGUNDA, "10:30"))),
         ("marina segunda", as_(SEGUNDA, "07:41"), fazer(_conversar, 3, sem_febre, "A febre passou hoje cedo. Vou ao posto daqui a pouco.")),
-        ("marina exame", as_(SEGUNDA, "09:35"), fazer(_examinar, 3, 38, 192000, as_(TERCA, "14:00"))),
+        ("marina exame", as_(SEGUNDA, "09:35"), fazer(_examinar, 3, 38, 192000, as_(TERCA, "14:00"), as_(SEGUNDA, "00:00"))),
         # Dona Lúcia. O cadastro e o primeiro áudio só acontecem aqui se não foram feitos ao vivo.
-        ("lucia", as_(DOMINGO, "20:05"), fazer(_cadastrar, 1, 68, ["hipertensao"], date(2026, 12, 5), "Rua das Acácias, 120", 38, 165000, as_(SEGUNDA, "09:00"))),
+        ("lucia", as_(DOMINGO, "20:05"), fazer(_cadastrar, 1, 68, ["hipertensao"], inicio(date(2026, 12, 5)), "Rua das Acácias, 120", 38, 165000, as_(SEGUNDA, "09:00"))),
         ("lucia primeiro audio", as_(DOMINGO, "20:10"), fazer(_primeiro_audio, 1, com_febre, "Estou com febre e o corpo todo doendo, mas estou bebendo bastante água.")),
         ("lucia segunda", as_(SEGUNDA, "07:34"), fazer(_conversar, 1, com_febre, "Tive febre a noite toda, mas estou bebendo bastante água.")),
-        ("lucia exame", as_(SEGUNDA, "09:15"), fazer(_examinar, 1, 39, 148000, as_(TERCA, "10:00"))),
+        ("lucia exame", as_(SEGUNDA, "09:15"), fazer(_examinar, 1, 39, 148000, as_(TERCA, "10:00"), as_(SEGUNDA, "00:00"))),
         # João Pedro e Beatriz ainda não abriram o cartão: ficam para quem quiser testar.
-        ("joao", as_(SEGUNDA, "14:00"), fazer(_cadastrar, 4, 35, ["acido_peptica"], date(2026, 12, 6), "Rua das Hortênsias, 91", 44, 188000, as_(TERCA, "13:30"), novo=True)),
-        ("beatriz", as_(SEGUNDA, "17:00"), fazer(_cadastrar, 5, 29, ["gestante"], date(2026, 12, 6), "Rua das Camélias, 17", 35, 179000, as_(TERCA, "09:30"), novo=True)),
+        ("joao", as_(SEGUNDA, "14:00"), fazer(_cadastrar, 4, 35, ["acido_peptica"], inicio(date(2026, 12, 6)), "Rua das Hortênsias, 91", 44, 188000, as_(TERCA, "13:30"), novo=True)),
+        ("beatriz", as_(SEGUNDA, "17:00"), fazer(_cadastrar, 5, 29, ["gestante"], inicio(date(2026, 12, 6)), "Rua das Camélias, 17", 35, 179000, as_(TERCA, "09:30"), novo=True)),
     ]
     return sorted(lista, key=lambda x: x[1])
 
@@ -171,9 +190,9 @@ def _conversar(p: Protocolo, numero: int, achados: Achados, fala: str) -> None:
     alertas.somar(id_, [m.model_copy(update={"quando": f"contato {contato}"}) for m in avaliacao.motivos])
 
 
-def _examinar(p: Protocolo, numero: int, hematocrito: float, plaquetas: int, retorno: datetime) -> None:
+def _examinar(p: Protocolo, numero: int, hematocrito: float, plaquetas: int, retorno: datetime, desde: datetime) -> None:
     id_, agora = _id(numero), relogio.agora()
-    if banco.um("SELECT id FROM exames WHERE paciente_id = ? AND unidade_id = 'flores' AND quando >= ?", id_, SEGUNDA):
+    if banco.um("SELECT id FROM exames WHERE paciente_id = ? AND unidade_id = 'flores' AND quando >= ?", id_, desde):
         return
     banco.inserir("exames", paciente_id=id_, quando=agora, unidade_id="flores", hematocrito=hematocrito, plaquetas=plaquetas, anotacao="Sem sinal de alarme no exame")
     banco.atualizar("pacientes", id_, examinado_em=agora, retorno=retorno)
